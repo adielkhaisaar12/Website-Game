@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h2 class="judul">Kontak</h2>
+    <div class="garis"></div>
+
+    <div class="grid">
+      <a class="kartu" href="mailto:adielkhaisaar12@gmail.com?subject=Halo&body=Halo, saya ingin menghubungi kamu.">
+        <div class="ikon"></div>
+        <h3>Email</h3>
+        <p>adielkhaisaar12@gmail.com</p>
+        <span class="lihat">Kirim email</span>
+      </a>
+
+      <a class="kartu" href="https://wa.me/6285722307317?text=Halo,%20saya%20baca%20artikel%20kamu" target="_blank">
+        <div class="ikon"></div>
+        <h3>WhatsApp</h3>
+        <p>0857-2230-7317</p>
+        <span class="lihat">Chat di WhatsApp</span>
+      </a>
+
+      <a class="kartu" href="https://instagram.com/adilkhaisaar12_" target="_blank">
+        <div class="ikon"></div>
+        <h3>Instagram</h3>
+        <p>@adilkhaisaar12_</p>
+        <span class="lihat">Buka Instagram</span>
+      </a>
+    </div>
+
+    <h2 class="judul">Kirim Pesan</h2>
+    <div class="garis"></div>
+
+    <form class="form" id="formKontak">
+      <input type="text" id="nama" placeholder="Nama kamu">
+      <p class="error" id="errNama"></p>
+
+      <input type="text" id="email" placeholder="Email kamu">
+      <p class="error" id="errEmail"></p>
+
+      <textarea id="pesan" rows="5" placeholder="Tulis pesan..."></textarea>
+      <p class="error" id="errPesan"></p>
+
+      <button type="submit">Kirim</button>
+    </form>
+
+    <div id="hasilForm"></div>
+  </div>
+
+  <script>
+    var form = document.getElementById("formKontak");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var nama  = document.getElementById("nama").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var pesan = document.getElementById("pesan").value.trim();
+      var valid = true;
+
+      document.getElementById("errNama").textContent  = "";
+      document.getElementById("errEmail").textContent = "";
+      document.getElementById("errPesan").textContent = "";
+      document.getElementById("hasilForm").innerHTML  = "";
+
+      if (nama === "") {
+        document.getElementById("errNama").textContent = "Nama wajib diisi.";
+        valid = false;
+      }
+
+      if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+        document.getElementById("errEmail").textContent = "Email tidak valid (contoh: nama@gmail.com).";
+        valid = false;
+      }
+
+      if (pesan.length < 10) {
+        document.getElementById("errPesan").textContent = "Pesan minimal 10 karakter.";
+        valid = false;
+      }
+
+      if (!valid) {
+        return;
+      }
+
+      var kotakHasil = document.createElement("div");
+      kotakHasil.className = "sukses";
+      kotakHasil.style.marginTop = "14px";
+      kotakHasil.style.padding = "12px 14px";
+      kotakHasil.style.borderRadius = "6px";
+
+      var pJudul = document.createElement("p");
+      pJudul.innerHTML = "<strong>Pesan terkirim di halaman ini.</strong>";
+
+      var pNama = document.createElement("p");
+      pNama.textContent = "Nama: " + nama;
+
+      var pEmail = document.createElement("p");
+      pEmail.textContent = "Email: " + email;
+
+      var pPesan = document.createElement("p");
+      pPesan.textContent = "Pesan: " + pesan;
+
+      kotakHasil.appendChild(pJudul);
+      kotakHasil.appendChild(pNama);
+      kotakHasil.appendChild(pEmail);
+      kotakHasil.appendChild(pPesan);
+
+      document.getElementById("hasilForm").appendChild(kotakHasil);
+      form.reset();
+    });
+  </script>
+</body>
+</html>

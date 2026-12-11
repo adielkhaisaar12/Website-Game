@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h2 class="judul">Cari Game yang Cocok</h2>
+    <div class="garis"></div>
+
+    <div class="form">
+      <label for="genre">Kamu suka suasana game yang bagaimana?</label>
+      <select id="genre">
+        <option value="">-- Pilih --</option>
+        <option value="santai">Santai dan menenangkan</option>
+        <option value="tim">Seru bareng teman</option>
+        <option value="strategi">Mikir strategi</option>
+        <option value="kreatif">Bebas berkreasi</option>
+      </select>
+
+      <label for="waktu">Biasanya main berapa lama?</label>
+      <select id="waktu">
+        <option value="">-- Pilih --</option>
+        <option value="singkat">Sebentar (kurang dari 30 menit)</option>
+        <option value="lama">Lama (lebih dari 30 menit)</option>
+      </select>
+
+      <button type="button" id="tombolCari" style="padding:10px 24px;border:none;border-radius:6px;background:#5b21b6;color:white;font-weight:bold;cursor:pointer;">Cari Game</button>
+      <p class="error" id="errorCari"></p>
+    </div>
+
+    <div id="hasil"></div>
+  </div>
+
+  <script>
+    var tombol = document.getElementById("tombolCari");
+
+    tombol.addEventListener("click", function () {
+      var genre = document.getElementById("genre").value;
+      var waktu = document.getElementById("waktu").value;
+      var error = document.getElementById("errorCari");
+      var hasil = document.getElementById("hasil");
+
+      // 1. Cek dulu: kalau ada yang belum dipilih, tampilkan pesan
+      if (genre === "" || waktu === "") {
+        error.textContent = "Pilih kedua pertanyaan dulu ya.";
+        hasil.innerHTML = "";
+        return;
+      }
+      error.textContent = "";
+
+      // 2. Tentukan game berdasarkan jawaban (percabangan if / else)
+      var game;
+      var alasan;
+
+      if (genre === "santai") {
+        game = "Stardew Valley";
+        alasan = "Ritmenya pelan dan tidak ada tekanan.";
+      } else if (genre === "tim") {
+        game = "Among Us";
+        alasan = "Sederhana dan seru dimainkan ramai-ramai.";
+      } else if (genre === "strategi") {
+        game = "Mobile Legends";
+        alasan = "Melatih strategi dan kerja sama tim.";
+      } else {
+        game = "Minecraft";
+        alasan = "Kamu bebas membangun apa saja.";
+      }
+
+      // 3. Tambahan saran sesuai lama bermain
+      var saran;
+      if (waktu === "singkat") {
+        saran = "Karena waktu mainmu singkat, mainkan satu ronde atau satu sesi kecil saja.";
+      } else {
+        saran = "Karena kamu main cukup lama, jangan lupa istirahat tiap satu jam.";
+      }
+
+      // 4. Tampilkan hasil ke halaman
+      hasil.innerHTML =
+        '<div class="hasil"><h3>' + game + '</h3><p>' + alasan + '</p><p>' + saran + '</p></div>';
+    });
+  </script>
+</body>
+</html>

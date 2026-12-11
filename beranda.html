@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="salam" id="salam"></p>
+      <h1>Selamat datang di Dunia Game</h1>
+      <p>Website ini berisi artikel tentang game yang ditulis oleh mahasiswa
+         Informatika. Cocok buat kamu yang baru mulai main game atau ingin
+         main lebih jago.</p>
+      <p>Mau kasih saran artikel? Kirim lewat <a href="kontak.html" target="isi"><u>halaman kontak</u></a>.</p>
+    </div>
+
+    <h2 class="judul">Artikel Terbaru</h2>
+    <div class="garis"></div>
+
+    <div class="grid">
+      <a class="kartu" href="artikel1.html">
+        <div class="ikon"></div>
+        <h3>5 Game yang Cocok untuk Pemula</h3>
+        <p>Bingung mau mulai dari game apa? Mulai dari sini.</p>
+        <span class="lihat">Baca artikel</span>
+      </a>
+
+      <a class="kartu" href="artikel2.html">
+        <div class="ikon"></div>
+        <h3>Tips Strategi Supaya Lebih Sering Menang</h3>
+        <p>Kebiasaan sederhana yang bikin permainan lebih baik.</p>
+        <span class="lihat">Baca artikel</span>
+      </a>
+
+      <a class="kartu" href="rekomendasi.html">
+        <div class="ikon"></div>
+        <h3>Cari Game yang Cocok</h3>
+        <p>Jawab dua pertanyaan, dapat rekomendasi game.</p>
+        <span class="lihat">Coba sekarang</span>
+      </a>
+
+      <a class="kartu" href="media.html">
+        <div class="ikon"></div>
+        <h3>Foto, Video, dan Audio</h3>
+        <p>Konten pendukung seputar game.</p>
+        <span class="lihat">Lihat media</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    // Ambil jam sekarang, lalu pilih salam dengan if / else
+    var jam = new Date().getHours();
+    var salam;
+
+    if (jam < 11) {
+      salam = "Selamat pagi!";
+    } else if (jam < 15) {
+      salam = "Selamat siang!";
+    } else if (jam < 18) {
+      salam = "Selamat sore!";
+    } else {
+      salam = "Selamat malam!";
+    }
+
+    // Tampilkan ke elemen yang id-nya "salam"
+    document.getElementById("salam").textContent = salam;
+  </script>
+</body>
+</html>
